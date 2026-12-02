@@ -1,0 +1,270 @@
+import Image from "next/image";
+import Link from "next/link";
+import Countdown from "./components/Countdown";
+import PaymentModal from "./components/PaymentModal";
+import LineButton from "./components/LineButton";
+import { course, faqs, images, phases, symptoms, terminalLines, textReviews, videoReviews } from "./content";
+
+function CheckIcon() {
+  return (
+    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--warn)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flex: "none", marginTop: 3 }}>
+      <rect x="3" y="3" width="18" height="18" rx="4" />
+      <path d="M8 12l3 3 5-6" />
+    </svg>
+  );
+}
+
+const passBadge = { color: "var(--accent-ink)", background: "var(--accent)", padding: "1px 6px", borderRadius: 4, fontWeight: 600 } as const;
+
+export default function Page() {
+  return (
+    <main>
+      {/* HERO */}
+      <section className="section" style={{ paddingTop: 72, borderBottom: "1px solid var(--line)" }}>
+        <div className="container" style={{ display: "flex", flexWrap: "wrap", gap: 56, alignItems: "center" }}>
+          <div className="stack" style={{ flex: "1 1 480px", minWidth: 0, gap: 22 }}>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
+              <span className="mono pill pill-accent">PRE-REGISTER</span>
+              <span className="mono pill">คอร์สเปิดเรียน {course.startDate}</span>
+            </div>
+            <p style={{ fontSize: 18, color: "var(--warn)", fontWeight: 600 }}>เลิกน้ำลายยืดกับ AI</p>
+            <h1 className="h1">ให้ AI สร้างแอป<br />ที่ส่งถึงมือลูกค้าได้จริง</h1>
+            <p className="lead" style={{ fontSize: 19, maxWidth: 560 }}>
+              ไม่ต้องวนแก้บั๊กไม่จบ ไม่ต้องจ่ายเงินจ้าง dev มาตามแก้ เรียนระบบ <b style={{ color: "var(--text)" }}>Test-First AI Build</b> ที่ให้ AI เขียน ทดสอบ และแก้บั๊กเองอย่างเป็นระบบ ภายในรั้วที่คุณวางไว้
+            </p>
+            <div style={{ display: "flex", alignItems: "baseline", gap: 14, flexWrap: "wrap", marginTop: 6 }}>
+              <span style={{ fontSize: 40, fontWeight: 700, color: "var(--accent)" }}>฿{course.prePrice}</span>
+              <span style={{ fontSize: 20, color: "var(--faint)", textDecoration: "line-through" }}>฿{course.fullPrice}</span>
+              <span style={{ fontSize: 15, color: "var(--muted)" }}>ประหยัด {course.saving} บาท · ราคานี้ถึง 31 ธ.ค. เท่านั้น</span>
+            </div>
+            <Countdown />
+            <a href="#join" className="cta" style={{ alignSelf: "flex-start" }}>
+              จองที่นั่ง {course.prePrice} บาท + รับ Health Check Kit ทันที
+            </a>
+            <p style={{ fontSize: 15, color: "var(--muted)" }}>จ่ายวันนี้ ได้ Health Check Kit ไปตรวจแอปที่คุณสร้างได้เลย ไม่ต้องรอคอร์สเปิด</p>
+          </div>
+
+          <div style={{ flex: "1 1 420px", minWidth: 0 }}>
+            <div role="img" aria-label="ตัวอย่างผล test ที่ AI รันผ่านทั้งหมด พร้อมส่งมอบ" style={{ background: "#0a0d11", border: "1px solid var(--border)", borderRadius: 16, overflow: "hidden", boxShadow: "0 30px 60px rgba(0,0,0,.45)" }}>
+              <div style={{ display: "flex", gap: 8, padding: "14px 16px", borderBottom: "1px solid #1e252f" }}>
+                {[0, 1, 2].map((i) => <span key={i} style={{ width: 12, height: 12, borderRadius: "50%", background: "#3a4250" }} />)}
+                <span className="mono" style={{ marginLeft: 8, fontSize: 12, color: "var(--faint)" }}>my-app — test suite</span>
+              </div>
+              <div className="mono" style={{ padding: "22px 22px 26px", fontSize: 14, lineHeight: 2, color: "var(--text-2)" }}>
+                <div style={{ color: "var(--faint)" }}>$ run test-suite --all</div>
+                {terminalLines.map((l) => (
+                  <div key={l}><span style={passBadge}>PASS</span> {l}</div>
+                ))}
+                <div style={{ marginTop: 14, paddingTop: 14, borderTop: "1px dashed var(--border)", color: "var(--text)" }}>
+                  Tests: <span style={{ color: "var(--accent)" }}>42 passed</span>, 0 failed
+                </div>
+                <div style={{ color: "var(--accent)", fontWeight: 600 }}>MVP ready to ship</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SYMPTOMS */}
+      <section className="section">
+        <div className="narrow stack" style={{ gap: 28 }}>
+          <h2 className="h2">คุณกำลัง “น้ำลายยืด” อยู่หรือเปล่า?</h2>
+          <p className="lead">ทำแอปด้วย AI ไปได้ 80% แล้ววนแก้บั๊กอยู่ที่เดิม ถ้าคุณเจอแบบนี้ คุณไม่ได้เป็นคนเดียว</p>
+          <div className="grid grid-380" style={{ gap: 14 }}>
+            {symptoms.map((s) => (
+              <div key={s} className="card" style={{ display: "flex", gap: 14, alignItems: "flex-start", padding: "18px 20px", borderRadius: 12 }}>
+                <CheckIcon />
+                <span>{s}</span>
+              </div>
+            ))}
+          </div>
+          <p style={{ padding: "18px 22px", border: "1px solid #5a4416", background: "#1c170c", borderRadius: 12, color: "var(--warn-soft)" }}>
+            ติ๊กได้ตั้งแต่ 2 ข้อขึ้นไป = อาการน้ำลายยืด และส่วนใหญ่จบที่ต้องจ่ายเงินจ้าง developer มาตามแก้
+          </p>
+        </div>
+      </section>
+
+      {/* CURRICULUM */}
+      <section className="section section-alt">
+        <div className="container stack" style={{ gap: 32 }}>
+          <div className="stack" style={{ gap: 10, maxWidth: 760 }}>
+            <span className="mono eyebrow">TEST-FIRST AI BUILD</span>
+            <h2 className="h2">4 ช่วง ตั้งแต่วางแผนจนส่งมอบ</h2>
+            <p className="lead">แต่ละช่วงแก้อาการน้ำลายยืดหนึ่งอย่าง โดยมีการทดสอบด้วย AI เป็นแกนกลาง</p>
+          </div>
+          <div className="grid grid-480">
+            {phases.map((p) => (
+              <div key={p.no} className="card stack" style={{ gap: 16, padding: 28 }}>
+                <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
+                  <span className="mono badge">{p.no}</span>
+                  <h3 style={{ fontSize: 22 }}>{p.title}</h3>
+                </div>
+                <ul style={{ margin: 0, paddingLeft: 20, display: "flex", flexDirection: "column", gap: 6, color: "#d3d9e0" }}>
+                  {p.items.map((it) => <li key={it}>{it}</li>)}
+                </ul>
+                <div style={{ marginTop: "auto", paddingTop: 14, borderTop: "1px dashed #2f3846", fontSize: 15, color: "var(--muted)" }}>
+                  อาการที่หายไป: <span style={{ color: "var(--warn-soft)" }}>“{p.fix}”</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* VALUE STACK */}
+      <section className="section">
+        <div className="narrow stack" style={{ gap: 24 }}>
+          <h2 className="h2">สิ่งที่คุณจะได้ทั้งหมด</h2>
+          <div className="stack" style={{ border: "1px solid var(--border)", borderRadius: 16, overflow: "hidden" }}>
+            <div style={{ padding: "22px 24px", background: "var(--surface)", borderBottom: "1px solid var(--border)" }}>
+              <div style={{ fontWeight: 600, fontSize: 19 }}>คอร์สวิดีโอ 4 ช่วง 11 บทเรียน</div>
+              <div style={{ color: "var(--muted)", fontSize: 15 }}>วิดีโออัด เรียนได้ตามเวลาของคุณ · ความยาวรวม {course.totalHours}</div>
+            </div>
+            <div style={{ padding: "22px 24px", background: "var(--surface)", borderBottom: "1px solid var(--border)" }}>
+              <div style={{ fontWeight: 600, fontSize: 19 }}>เครื่องมือ AI Agent สร้างและรัน Test Case อัตโนมัติ</div>
+              <div style={{ color: "var(--muted)", fontSize: 15 }}>ใช้ต่อได้กับทุกโปรเจกต์ของคุณ</div>
+            </div>
+            <div style={{ display: "flex", gap: 16, padding: "22px 24px", background: "#132019", flexWrap: "wrap", alignItems: "center" }}>
+              <span className="mono badge" style={{ fontSize: 12 }}>โบนัส pre-register</span>
+              <div style={{ flex: "1 1 300px" }}>
+                <div style={{ fontWeight: 600, fontSize: 19 }}>Health Check Kit — ได้ทันทีหลังจ่าย</div>
+                <div style={{ color: "#a9c9b8", fontSize: 15 }}>เอาไปตรวจเว็บหรือระบบที่คุณสร้างไว้ได้เลย ไม่ต้องรอคอร์สเปิด</div>
+              </div>
+            </div>
+          </div>
+          <div style={{ display: "flex", alignItems: "baseline", gap: 14, flexWrap: "wrap" }}>
+            <span style={{ color: "var(--muted)" }}>ราคาเต็ม</span>
+            <span style={{ fontSize: 22, color: "var(--faint)", textDecoration: "line-through" }}>฿{course.fullPrice}</span>
+            <span style={{ color: "var(--muted)" }}>จองวันนี้</span>
+            <span style={{ fontSize: 36, fontWeight: 700, color: "var(--accent)" }}>฿{course.prePrice}</span>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="section section-alt">
+        <div className="container stack" style={{ gap: 28 }}>
+          <h2 className="h2">คำถามที่หลายคนสงสัย</h2>
+          <div className="grid grid-300">
+            {faqs.map((f) => (
+              <div key={f.q} className="card stack" style={{ padding: 26, gap: 10 }}>
+                <h3 style={{ fontSize: 19 }}>{f.q}</h3>
+                <p className="lead" style={{ fontSize: 16 }}>{f.a}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FOR WHO */}
+      <section className="section">
+        <div className="container grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 420px), 1fr))" }}>
+          <div className="stack" style={{ padding: 28, border: "1px solid #2d5a45", background: "#121c17", borderRadius: 16, gap: 12 }}>
+            <h3 style={{ fontSize: 22, color: "var(--accent)" }}>เหมาะกับคุณ ถ้า…</h3>
+            <ul style={{ margin: 0, paddingLeft: 20, display: "flex", flexDirection: "column", gap: 8 }}>
+              <li>เป็น builder ที่สร้างแอปหรือระบบด้วย AI และตั้งใจส่งถึงมือลูกค้าแบบจริงจัง</li>
+              <li>อยากได้ best practice การใช้ AI Agent สร้างระบบอย่างเป็นขั้นตอน</li>
+            </ul>
+          </div>
+          <div className="card stack" style={{ padding: 28, gap: 12 }}>
+            <h3 style={{ fontSize: 22, color: "var(--text-2)" }}>ไม่เหมาะ ถ้า…</h3>
+            <ul style={{ margin: 0, paddingLeft: 20, display: "flex", flexDirection: "column", gap: 8, color: "var(--text-2)" }}>
+              <li>อยากได้แค่เทคนิค prompt สั้น ๆ</li>
+              <li>ยังไม่เคยลองสร้างอะไรด้วย AI เลย</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* INSTRUCTOR */}
+      <section className="section section-alt">
+        <div className="container" style={{ display: "flex", flexWrap: "wrap", gap: 48, alignItems: "center" }}>
+          <div style={{ flex: "1 1 380px", minWidth: 0, aspectRatio: "4 / 3", position: "relative" }}>
+            {images.award ? (
+              <Image src={images.award} alt="ภาพตอนรับรางวัล Super AI Engineer" fill sizes="(max-width: 900px) 100vw, 540px" style={{ objectFit: "cover", borderRadius: 16 }} />
+            ) : (
+              <div className="placeholder" style={{ height: "100%" }}>[ภาพตอนรับรางวัล Super AI Engineer]</div>
+            )}
+          </div>
+          <div className="stack" style={{ flex: "1 1 480px", minWidth: 0, gap: 16 }}>
+            <span className="mono eyebrow">ผู้สอน</span>
+            <h2 className="h2">{course.instructor}</h2>
+            <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 12 }}>
+              {[
+                <b key="a">แชมป์ Super AI Engineer อันดับ 1 ของประเทศไทย</b>,
+                "Software Engineer ประสบการณ์ 10 ปี ส่งมอบแอปและระบบให้ลูกค้ามาแล้วมากมาย",
+                "รับปรึกษาและพัฒนา AI ให้ธุรกิจ พร้อมทีม dev ของตัวเอง",
+              ].map((t, i) => (
+                <li key={i} style={{ display: "flex", gap: 12 }}>
+                  <span style={{ color: "var(--accent)", fontWeight: 700 }}>0{i + 1}</span>
+                  <span>{t}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* REVIEWS */}
+      <section className="section">
+        <div className="container stack" style={{ gap: 28 }}>
+          <h2 className="h2">เสียงจากลูกค้า</h2>
+          <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))", gap: 16 }}>
+            {videoReviews.map((src, i) =>
+              src ? (
+                <video key={i} src={src} controls playsInline preload="metadata" style={{ width: "100%", aspectRatio: "9 / 16", maxHeight: 420, objectFit: "cover", borderRadius: 14, background: "#000" }} />
+              ) : (
+                <div key={i} className="placeholder" style={{ aspectRatio: "9 / 16", maxHeight: 420 }}>[คลิปรีวิว {i + 1}]</div>
+              )
+            )}
+          </div>
+          <div className="grid grid-380" style={{ gap: 16 }}>
+            {textReviews.map((r, i) => (
+              <figure key={i} className="card stack" style={{ margin: 0, padding: 24, gap: 10, borderRadius: 14 }}>
+                <blockquote style={{ margin: 0 }}>“{r.text}”</blockquote>
+                <figcaption style={{ fontSize: 14, color: "var(--muted)" }}>{r.by}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* JOIN */}
+      <section id="join" className="section" style={{ background: "#0f1a15", borderTop: "1px solid #2d5a45" }}>
+        <div className="stack" style={{ maxWidth: 1000, margin: "0 auto", gap: 32, alignItems: "center", textAlign: "center" }}>
+          <h2 className="h2" style={{ fontSize: 36 }}>จองที่นั่ง ราคา pre-register ฿{course.prePrice}</h2>
+          <p style={{ color: "#a9c9b8" }}>ราคาเต็ม ฿{course.fullPrice} · ราคานี้หมดเที่ยงคืนวันที่ 31 ธ.ค. วันเดียวกับที่คอร์สเปิด</p>
+          <Countdown center />
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 32, justifyContent: "center", alignItems: "center", width: "100%", textAlign: "left" }}>
+            <div style={{ flex: "0 0 240px", width: 240, height: 240, background: "#fff", borderRadius: 16, position: "relative", overflow: "hidden" }}>
+              {images.qr ? (
+                <Image src={images.qr} alt={`QR PromptPay ยอด ${course.prePrice} บาท`} fill sizes="240px" style={{ objectFit: "contain", padding: 12 }} />
+              ) : (
+                <div style={{ height: "100%", display: "flex", alignItems: "center", justifyContent: "center", color: "#3a4250", fontWeight: 600, textAlign: "center" }}>[QR PromptPay<br />฿{course.prePrice}]</div>
+              )}
+            </div>
+            <ol style={{ flex: "1 1 340px", margin: 0, paddingLeft: 22, display: "flex", flexDirection: "column", gap: 14, fontSize: 18 }}>
+              <li><b>สแกน QR PromptPay</b> โอน {course.prePrice} บาท</li>
+              <li><b>กรอก Google Form</b> พร้อมแนบสลิป</li>
+              <li><b>รับ Health Check Kit ทางอีเมล</b> ภายใน {course.kitDelivery} และรับลิงก์เข้าเรียนวันที่ 31 ธ.ค.</li>
+            </ol>
+          </div>
+          <PaymentModal />
+        </div>
+      </section>
+
+      <footer style={{ padding: "32px 24px 96px", borderTop: "1px solid var(--line)", fontSize: 14, color: "var(--muted)" }}>
+        <div className="container" style={{ display: "flex", flexWrap: "wrap", gap: 20, justifyContent: "space-between" }}>
+          <span>© 2026 {course.brand}</span>
+          <nav aria-label="ข้อมูลทางกฎหมาย" style={{ display: "flex", gap: 20, flexWrap: "wrap" }}>
+            <Link href="/privacy" style={{ color: "var(--muted)" }}>นโยบายความเป็นส่วนตัว</Link>
+            <Link href="/terms" style={{ color: "var(--muted)" }}>เงื่อนไขการใช้งาน</Link>
+            <Link href="/privacy#cookies" style={{ color: "var(--muted)" }}>การใช้คุกกี้</Link>
+          </nav>
+        </div>
+      </footer>
+
+      <LineButton />
+    </main>
+  );
+}

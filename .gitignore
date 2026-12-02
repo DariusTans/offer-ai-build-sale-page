@@ -1,0 +1,13 @@
+node_modules
+.next
+out
+.vercel
+.env*
+!.env.example
+*.tsbuildinfo
+npm-debug.log*
+.DS_Store
+
+# add health-check 
+health-check-findings.json
+health-check-report.md
