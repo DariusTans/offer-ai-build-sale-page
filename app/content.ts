@@ -2,35 +2,49 @@
 
 export const config = {
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
-  googleFormUrl: process.env.NEXT_PUBLIC_GOOGLE_FORM_URL ?? "https://forms.gle/YOUR-FORM",
+  googleFormUrl: process.env.NEXT_PUBLIC_GOOGLE_FORM_URL ?? "https://forms.gle/VcP7ZkiA7XCfSPaq5",
   lineOaUrl: process.env.NEXT_PUBLIC_LINE_OA_URL ?? "https://lin.ee/YOUR-LINE-OA",
   deadlineISO: process.env.NEXT_PUBLIC_PREREG_DEADLINE ?? "2026-12-31T23:59:59+07:00",
 };
 
 export const course = {
   name: "AI Builder: Test-First",
-  brand: "[ชื่อแบรนด์]",
-  instructor: "[ชื่อผู้สอน]",
+  brand: "phonratich.ai",
+  instructor: "พรระติชัย ไวโรจนะพุทธะ",
   startDate: "31 ธ.ค. 2026",
   fullPrice: "3,300",
   prePrice: "1,500",
   saving: "1,800",
   totalHours: "[X ชั่วโมง]",
-  kitDelivery: "[X ชั่วโมง]",
+  kitDelivery: "1-2 ชม.",
 };
 
-// ใส่ไฟล์ใน /public แล้วเปลี่ยนค่าเป็น path เช่น "/qr-promptpay.png" (null = แสดงกรอบ placeholder)
-export const images: { qr: string | null; award: string | null } = {
-  qr: null,
-  award: null,
+// ใส่ไฟล์ใน /public แล้วเปลี่ยนค่าเป็น path (null = แสดงกรอบ placeholder)
+export const images: { award: string | null } = {
+  award: "/reviews/profile1-BwQD8HGw.jpg",
 };
+
+// ภาพประกอบใต้ส่วนผู้สอน (ตอนสอน / ภาพหมู่ผู้เรียน)
+export const instructorGallery = [
+  { src: "/reviews/profile2-BaDyWjFj.jpg", alt: "ผู้สอนกำลังบรรยายในคลาส", position: "center 35%" },
+  { src: "/reviews/profile3-DZOGK6br.jpg", alt: "ภาพหมู่ผู้เข้าอบรมคลาส AI", position: "center 68%" },
+];
 
 // คลิปรีวิว: ใส่ไฟล์ใน /public/reviews แล้วใส่ path เช่น "/reviews/review-1.mp4"
 export const videoReviews: (string | null)[] = [null, null, null];
 
+// ข้อความจากแบบประเมิน Google Form (public/reviews/review.jpg) — 1 การ์ด = 1 คำตอบ
+const pastStudent = "ผู้เข้าอบรมคอร์สที่ผ่านมา";
 export const textReviews = [
-  { text: "[ข้อความรีวิว]", by: "[ชื่อ · ธุรกิจ/อาชีพ]" },
-  { text: "[ข้อความรีวิว]", by: "[ชื่อ · ธุรกิจ/อาชีพ]" },
+  { text: "วิทยากร วัตถุประสงค์การสอนที่ชัดเจน ตามรายละเอียด ไม่เร็ว ไม่ช้าจนเกินไปครับ", by: pastStudent },
+  { text: "ได้รับความรู้เน้นๆ สามารถนำไปใช้งานได้จริง มีประโยชน์มากๆ", by: pastStudent },
+  { text: "สามารถอธิบาย และเทคนิคการใช้งาน AI ได้อย่างดี", by: pastStudent },
+  { text: "ได้เข้าใจ RAG มากขึ้น สามารถสร้าง workflow automation โดยใช้ n8n ได้", by: pastStudent },
+  { text: "วิทยากร แนะนำและแก้ไขปัญหาได้ดีมาก", by: pastStudent },
+  { text: "ประทับใจ workshop ในการเรียนครั้งนี้", by: pastStudent },
+  { text: "ให้ความรู้แบบไม่กั๊ก", by: pastStudent },
+  { text: "ทำตามได้ ประยุกต์ใช้ได้", by: pastStudent },
+  { text: "ดูเหมือนจะเอาไปใช้ได้จริง", by: pastStudent },
 ];
 
 export const symptoms = [
@@ -76,6 +90,14 @@ export const phases = [
 
 export const faqs = [
   {
+    q: "เป็นคลาสสด หรือวิดีโอ?",
+    a: "เป็นวิดีโออัดล่วงหน้า ไม่ใช่ไลฟ์สด ไม่ต้องว่างตรงเวลา เปิดเรียนตอนไหนก็ได้ หยุด ย้อน ดูซ้ำได้",
+  },
+  {
+    q: "เรียนแล้วติด ถามใครได้?",
+    a: "ทัก LINE OA ได้เลย พิมพ์คำถามหรือแคปหน้าจอ error ส่งมา ผู้สอนช่วยดูให้ ไม่ต้องติดอยู่คนเดียว",
+  },
+  {
     q: "ไม่ได้เป็น developer จะตามทันไหม?",
     a: "ทันครับ คอร์สทำมาสำหรับ builder ที่ใช้ AI สร้างแอป ไม่ต้องเขียนโค้ดเองเป็น ขอแค่เคยลองสร้างอะไรด้วย AI มาก่อน",
   },
@@ -85,7 +107,7 @@ export const faqs = [
   },
   {
     q: "จ่ายแล้วได้อะไร เมื่อไหร่?",
-    a: `ได้ Health Check Kit ทันที และเข้าเรียนคอร์สได้วันที่ ${"31 ธ.ค. 2026"} เป็นวิดีโออัด เรียนตามเวลาของคุณ`,
+    a: `ได้ Health Check Kit ทันที และเข้าเรียนคอร์สได้วันที่ ${"31 ธ.ค. 2026"} เป็นวิดีโออัด เรียนตามเวลาของคุณ ติดตรงไหนทัก LINE OA ถามได้`,
   },
 ];
 

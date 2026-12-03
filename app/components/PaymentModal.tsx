@@ -21,7 +21,7 @@ export default function PaymentModal() {
   return (
     <>
       <button type="button" className="cta" style={{ padding: "18px 32px" }} onClick={() => setOpen(true)}>
-        โอนแล้ว? แจ้งสลิปและรับ Health Check Kit
+        ชำระเงิน ฿{course.prePrice} + รับ Health Check Kit
       </button>
 
       {open && (
@@ -35,15 +35,16 @@ export default function PaymentModal() {
             style={{ textAlign: "left" }}
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 12 }}>
-              <h2 id="ack-title" style={{ fontSize: 26, lineHeight: 1.35 }}>ขอบคุณที่จองที่นั่งครับ</h2>
+              <h2 id="ack-title" style={{ fontSize: 26, lineHeight: 1.35 }}>ขอบคุณที่สมัครเรียนครับ</h2>
               <button type="button" className="icon-btn" aria-label="ปิด" onClick={() => setOpen(false)}>
                 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
                   <path d="M6 6l12 12M18 6L6 18" />
                 </svg>
               </button>
             </div>
-            <p className="lead">ก่อนไปแจ้งสลิป ขอแจ้งรายละเอียดสำคัญตามนี้</p>
+            <p className="lead">ก่อนไปชำระเงิน ขอแจ้งรายละเอียดสำคัญตามนี้</p>
             <ul style={{ margin: 0, paddingLeft: 20, display: "flex", flexDirection: "column", gap: 10 }}>
+              <li>ใน Google Form มี <b>QR PromptPay</b> ให้สแกนโอน {course.prePrice} บาท แล้วแนบสลิปในฟอร์ม</li>
               <li>คอร์สจะ<b style={{ color: "var(--accent)" }}>เปิดให้เรียนวันที่ {course.startDate}</b></li>
               <li>รายละเอียดการเข้าเรียนจะ<b>ส่งให้ทางอีเมล</b>ที่คุณกรอกใน Google Form</li>
               <li>Health Check Kit ส่งให้ทางอีเมลภายใน {course.kitDelivery} หลังตรวจสลิป</li>
@@ -59,11 +60,11 @@ export default function PaymentModal() {
             </label>
             {ack ? (
               <a href={config.googleFormUrl} target="_blank" rel="noopener noreferrer" className="cta" style={{ textAlign: "center", fontSize: 18 }}>
-                ไปแจ้งสลิปที่ Google Form
+                ไปหน้าชำระเงิน (Google Form)
               </a>
             ) : (
               <button type="button" className="cta" disabled style={{ fontSize: 18 }}>
-                ติ๊ก “รับทราบแล้ว” ก่อนไปแจ้งสลิป
+                ติ๊ก “รับทราบแล้ว” ก่อนไปชำระเงิน
               </button>
             )}
           </div>
