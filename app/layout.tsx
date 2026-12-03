@@ -16,9 +16,9 @@ const mono = IBM_Plex_Mono({
   display: "swap",
 });
 
-const title = `${course.name} — ให้ AI สร้างแอปที่ส่งถึงมือลูกค้าได้จริง`;
+const title = `${course.name} | วิธีทดสอบแอปที่สร้างด้วย AI ให้บั๊กไม่หลุดไปถึงลูกค้า`;
 const description =
-  "เลิกน้ำลายยืดกับ AI: เรียนระบบ Test-First AI Build ให้ AI เขียน ทดสอบ และแก้บั๊กเองอย่างเป็นระบบ ราคา pre-register 1,500 บาท";
+  "เลิกน้ำลายยืดกับ AI: ให้ AI ทดสอบงานตัวเองทุกครั้งที่แก้ และเห็นหลักฐานชัดว่าทุกอย่างทำงานจริง ราคา pre-register 1,500 บาท";
 
 export const metadata: Metadata = {
   metadataBase: new URL(config.siteUrl),

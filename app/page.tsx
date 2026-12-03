@@ -3,6 +3,7 @@ import Link from "next/link";
 import Countdown from "./components/Countdown";
 import PaymentModal from "./components/PaymentModal";
 import LineButton from "./components/LineButton";
+import { ReportSample, TestingEras, VsTdd } from "./components/TestFirstSections";
 import { config, course, faqs, images, instructorGallery, phases, symptoms, terminalLines, textReviews, videoReviews } from "./content";
 
 function CheckIcon() {
@@ -13,6 +14,20 @@ function CheckIcon() {
     </svg>
   );
 }
+
+function AccentCheck() {
+  return (
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ flex: "none", marginTop: 4 }}>
+      <path d="M5 12.5l4.5 4.5L19 7" />
+    </svg>
+  );
+}
+
+const heroPoints = [
+  "AI เขียนเทสต์และทดสอบตัวเองทุกครั้งที่แก้ แก้ตรงนี้แล้วไม่ไปพังตรงอื่น",
+  "เห็นผลเป็นภาษาคน อะไรผ่าน อะไรพัง พร้อมภาพหน้าจอเป็นหลักฐาน",
+  "ก่อนส่งมอบ ให้ AI เปิดเบราว์เซอร์ลองใช้แอปแบบลูกค้าจริงตั้งแต่ต้นจนจบ",
+];
 
 const formatChip = { fontSize: 15, padding: "6px 12px", border: "1px solid var(--border)", borderRadius: 999, color: "var(--text-2)" } as const;
 
@@ -31,10 +46,18 @@ export default function Page() {
               <span className="pill">คอร์สวิดีโอออนไลน์</span>
             </div>
             <p style={{ fontSize: 18, color: "var(--warn)", fontWeight: 600 }}>เลิกน้ำลายยืดกับ AI</p>
-            <h1 className="h1">ให้ AI สร้างแอป<br />ที่ส่งถึงมือลูกค้าได้จริง</h1>
+            <h1 className="h1">วิธีทดสอบแอปที่สร้างด้วย AI<br />ให้บั๊กไม่หลุดไปถึงลูกค้า</h1>
             <p className="lead" style={{ fontSize: 19, maxWidth: 560 }}>
-              ไม่ต้องวนแก้บั๊กไม่จบ ไม่ต้องจ่ายเงินจ้าง dev มาตามแก้ เรียนระบบ <b style={{ color: "var(--text)" }}>Test-First AI Build</b> ที่ให้ AI เขียน ทดสอบ และแก้บั๊กเองอย่างเป็นระบบ ภายในรั้วที่คุณวางไว้
+              ให้ AI ทดสอบงานตัวเองทุกครั้งที่แก้ และ<b style={{ color: "var(--text)" }}>เห็นหลักฐานชัดว่าทุกอย่างทำงานจริง</b>
             </p>
+            <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 10, maxWidth: 560 }}>
+              {heroPoints.map((t) => (
+                <li key={t} style={{ display: "flex", gap: 10 }}>
+                  <AccentCheck />
+                  <span>{t}</span>
+                </li>
+              ))}
+            </ul>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
               <span style={formatChip}>▶ วิดีโออัด ดูซ้ำได้ เรียนตอนไหนก็ได้</span>
               <span style={{ ...formatChip, borderColor: "#06c755", color: "#7fe3a6" }}>💬 ติดตรงไหน ทัก LINE OA ถามได้</span>
@@ -91,8 +114,12 @@ export default function Page() {
         </div>
       </section>
 
+      <TestingEras />
+      <VsTdd />
+      <ReportSample />
+
       {/* CURRICULUM */}
-      <section className="section section-alt">
+      <section className="section">
         <div className="container stack" style={{ gap: 32 }}>
           <div className="stack" style={{ gap: 10, maxWidth: 760 }}>
             <span className="mono eyebrow">TEST-FIRST AI BUILD</span>
@@ -119,7 +146,7 @@ export default function Page() {
       </section>
 
       {/* VALUE STACK */}
-      <section className="section">
+      <section className="section section-alt">
         <div className="narrow stack" style={{ gap: 24 }}>
           <h2 className="h2">สิ่งที่คุณจะได้ทั้งหมด</h2>
           <div className="stack" style={{ border: "1px solid var(--border)", borderRadius: 16, overflow: "hidden" }}>
@@ -133,7 +160,7 @@ export default function Page() {
             </div>
             <div style={{ padding: "22px 24px", background: "var(--surface)", borderBottom: "1px solid var(--border)" }}>
               <div style={{ fontWeight: 600, fontSize: 19 }}>เครื่องมือ AI Agent สร้างและรัน Test Case อัตโนมัติ</div>
-              <div style={{ color: "var(--muted)", fontSize: 15 }}>ใช้ต่อได้กับทุกโปรเจกต์ของคุณ</div>
+              <div style={{ color: "var(--muted)", fontSize: 15 }}>พร้อมหน้ารายงานผลภาษาคน ใช้ต่อได้กับทุกโปรเจกต์ของคุณ</div>
             </div>
             <div style={{ display: "flex", gap: 16, padding: "22px 24px", background: "#132019", flexWrap: "wrap", alignItems: "center" }}>
               <span className="mono badge" style={{ fontSize: 12 }}>โบนัส pre-register</span>
@@ -153,7 +180,7 @@ export default function Page() {
       </section>
 
       {/* HOW IT WORKS */}
-      <section className="section section-alt">
+      <section className="section">
         <div className="container stack" style={{ gap: 32 }}>
           <div className="stack" style={{ gap: 10, maxWidth: 760 }}>
             <span className="mono eyebrow">เรียนยังไง</span>
@@ -180,7 +207,7 @@ export default function Page() {
       </section>
 
       {/* FAQ */}
-      <section className="section">
+      <section className="section section-alt">
         <div className="container stack" style={{ gap: 28 }}>
           <h2 className="h2">คำถามที่หลายคนสงสัย</h2>
           <div className="grid grid-300">
@@ -295,6 +322,7 @@ export default function Page() {
         <div className="stack" style={{ maxWidth: 1000, margin: "0 auto", gap: 32, alignItems: "center", textAlign: "center" }}>
           <h2 className="h2" style={{ fontSize: 36 }}>สมัครเรียน ราคา pre-register ฿{course.prePrice}</h2>
           <p style={{ color: "#a9c9b8" }}>ราคาเต็ม ฿{course.fullPrice} · ราคานี้หมดเที่ยงคืนวันที่ 31 ธ.ค. วันเดียวกับที่คอร์สเปิด</p>
+          <p style={{ fontSize: 18, fontWeight: 600 }}>ถูกกว่าจ้าง dev มาตามแก้บั๊กรอบเดียว และใช้ซ้ำได้กับทุกแอปที่คุณสร้างต่อจากนี้</p>
           <Countdown center />
           <ol style={{ maxWidth: 560, margin: 0, paddingLeft: 22, display: "flex", flexDirection: "column", gap: 14, fontSize: 18, textAlign: "left" }}>
             <li><b>กดปุ่มชำระเงิน</b> ด้านล่าง</li>
